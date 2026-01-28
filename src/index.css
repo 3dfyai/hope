@@ -1,0 +1,32 @@
+:root {
+    --lime: #CCFF00;
+    --sage: #E8F5E9;
+    --milk: #F9F9F9;
+    --clay-shadow: rgba(160, 175, 160, 0.2);
+    --mylar-reflect: rgba(255, 255, 255, 0.8);
+    --transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none;
+}
+
+body {
+    background-color: var(--milk);
+    font-family: 'Space Mono', monospace;
+    color: #1a1a1a;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: 'Fredoka One', cursive;
+    text-transform: uppercase;
+}
+
+#root {
+    width: 100%;
+    min-height: 100vh;
+}

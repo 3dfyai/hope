@@ -1,0 +1,41 @@
+.echo-section {
+    min-height: 100vh;
+    background: #1a2a1a;
+    padding: 100px 50px;
+    color: var(--lime);
+}
+
+.echo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.echo-seed {
+    background: rgba(255,255,255,0.05);
+    padding: 30px;
+    border-radius: 30px;
+    border: 1px solid rgba(204, 255, 0, 0.2);
+    transition: var(--transition);
+}
+
+.echo-seed:hover {
+    background: var(--lime);
+    color: #000;
+    transform: translateY(-10px);
+}
+
+.visualizer-line {
+    height: 2px;
+    background: var(--lime);
+    width: 100%;
+    margin-top: 20px;
+    transform-origin: left;
+    animation: grow 2s infinite ease-in-out alternate;
+}
+
+@keyframes grow {
+    from { transform: scaleX(0.1); }
+    to { transform: scaleX(1); }
+}

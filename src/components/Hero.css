@@ -1,0 +1,78 @@
+.hero {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.3) 0%, rgba(232,245,233,0.5) 100%);
+}
+
+.hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    object-fit: cover;
+}
+
+.floating-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    transform: translateY(20px);
+}
+
+.hero > p {
+    position: relative;
+    z-index: 2;
+}
+
+.mylar-letter {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(8rem, 20vw, 15rem);
+    color: var(--lime);
+    position: relative;
+    display: inline-block;
+    -webkit-text-stroke: 4px #000;
+    text-stroke: 4px #000;
+    /* Lime glow to match video background */
+    text-shadow:
+        0 0 10px rgba(204, 255, 0, 0.9),
+        0 0 25px rgba(204, 255, 0, 0.9),
+        0 0 45px rgba(204, 255, 0, 0.7),
+        0 0 70px rgba(204, 255, 0, 0.6);
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.05));
+    user-select: none;
+    transition: transform 0.2s ease-out;
+}
+
+.hand-svg {
+    position: absolute;
+    bottom: -50px;
+    width: 300px;
+    fill: #e0e0e0;
+    filter: drop-shadow(0 -10px 20px rgba(0,0,0,0.05));
+    transition: var(--transition);
+    z-index: 1;
+}
+
+.hand-left { 
+    left: 10%; 
+    transform: rotate(15deg); 
+}
+
+.hand-right { 
+    right: 10%; 
+    transform: rotate(-15deg) scaleX(-1); 
+}
