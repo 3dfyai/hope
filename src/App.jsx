@@ -4,7 +4,7 @@ import Hero from './components/Hero'
 import StorySection from './components/StorySection'
 import Timeline from './components/Timeline'
 import Perspective from './components/Perspective'
-import Echo from './components/Echo'
+import ProfilePictureGenerator from './components/ProfilePictureGenerator'
 import Footer from './components/Footer'
 import './App.css'
 
@@ -16,7 +16,7 @@ function App() {
       <StorySection />
       <Timeline />
       <Perspective />
-      <Echo />
+      <ProfilePictureGenerator />
       <Footer />
     </>
   )
