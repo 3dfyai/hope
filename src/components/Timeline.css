@@ -1,57 +1,59 @@
-.timeline-scroll {
-    height: 300vh;
-    position: relative;
+.timeline-section {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #0a0a0a;
 }
 
-.timeline-sticky {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    width: 100vw;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    background: linear-gradient(90deg, var(--milk), var(--sage), var(--lime));
-    transition: background 0.5s ease;
+.timeline-video-wrap {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.pipe-container {
-    display: flex;
-    padding-left: 50vw;
-    gap: 100vw;
-    align-items: center;
-    will-change: transform;
+.timeline-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.timeline-stop {
-    min-width: 400px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+.timeline-find-hope-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  padding: 1rem 2rem;
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #1a1a1a;
+  background: var(--lime);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow:
+    0 0 20px rgba(204, 255, 0, 0.5),
+    0 4px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.clay-icon {
-    width: 200px;
-    height: 200px;
-    background: #fff;
-    border-radius: 40px;
-    margin-bottom: 2rem;
-    box-shadow: 20px 20px 60px var(--clay-shadow), -20px -20px 60px #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 4rem;
+.timeline-find-hope-btn:hover {
+  transform: translate(-50%, -50%) scale(1.05);
+  box-shadow:
+    0 0 30px rgba(204, 255, 0, 0.6),
+    0 6px 24px rgba(0, 0, 0, 0.25);
 }
 
-.horizontal-pipe {
-    position: absolute;
-    height: 20px;
-    width: 1000%;
-    background: var(--lime);
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: -1;
-    border-radius: 10px;
-    box-shadow: inset 0 5px 10px rgba(0,0,0,0.1);
+.timeline-find-hope-btn:active {
+  transform: translate(-50%, -50%) scale(0.98);
 }

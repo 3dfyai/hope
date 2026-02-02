@@ -39,8 +39,8 @@ const Perspective = () => {
       </div>
       <div className="p-side">
         <div className="lens-container" id="lens-box" ref={lensBoxRef} onMouseMove={handleMouseMove}>
-          <div className="rain-bg"></div>
-          <div className="sparkle-overlay" id="sparkle-layer" ref={sparkleLayerRef}></div>
+          <div className="lens-photo lens-photo-red" />
+          <div className="lens-photo lens-photo-green" id="sparkle-layer" ref={sparkleLayerRef} />
           <div className="lens-ui" id="lens-circle" ref={lensCircleRef}></div>
         </div>
       </div>
