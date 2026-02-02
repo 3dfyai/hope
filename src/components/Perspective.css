@@ -1,8 +1,8 @@
 .perspective-section {
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     position: relative;
-    background: #fff;
+    background: linear-gradient(135deg, #fff 0%, var(--sage) 100%);
 }
 
 .p-side {
@@ -10,7 +10,49 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 10%;
+    padding: clamp(2rem, 6vw, 4rem);
+}
+
+.p-side-lens {
+    justify-content: center;
+}
+
+.p-side-copy {
+    justify-content: flex-start;
+}
+
+.perspective-copy {
+    max-width: 42ch;
+}
+
+.perspective-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    text-transform: uppercase;
+    color: #1a1a1a;
+    margin-bottom: 1rem;
+    line-height: 1.15;
+}
+
+.perspective-copy .tag {
+    margin-bottom: 0.75rem;
+}
+
+.perspective-lead {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: clamp(1rem, 1.2vw, 1.1rem);
+    font-weight: 500;
+    line-height: 1.6;
+    color: #1a1a1a;
+    margin-bottom: 1.25rem;
+}
+
+.perspective-copy p {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+    line-height: 1.75;
+    color: #2a2a2a;
+    margin-bottom: 1rem;
 }
 
 .lens-container {
@@ -51,10 +93,27 @@
     box-shadow: 0 0 50px rgba(204, 255, 0, 0.4);
 }
 
-.tag {
-    font-family: 'Space Mono';
+.perspective-copy .tag {
+    font-family: 'Space Mono', monospace;
     font-size: 0.8rem;
-    letter-spacing: 2px;
-    opacity: 0.6;
-    margin-bottom: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    color: #1a1a1a;
+}
+
+@media (max-width: 900px) {
+    .perspective-section {
+        flex-direction: column;
+        padding: 3rem 1.5rem;
+    }
+
+    .p-side-copy {
+        justify-content: center;
+    }
+
+    .perspective-copy {
+        max-width: 100%;
+        text-align: center;
+    }
 }

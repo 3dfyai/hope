@@ -30,18 +30,26 @@ const Perspective = () => {
 
   return (
     <section className="perspective-section" id="perspective">
-      <div className="p-side">
-        <div>
-          <div className="tag">04 // PERSPECTIVE</div>
-          <h2 style={{fontSize: '3rem', marginBottom: '20px'}}>The Lens of Hope</h2>
-          <p>Hope isn't changing the scenery; it's changing how you look at it. Drag your focus to reveal the hidden vibrance.</p>
-        </div>
-      </div>
-      <div className="p-side">
+      <div className="p-side p-side-lens">
         <div className="lens-container" id="lens-box" ref={lensBoxRef} onMouseMove={handleMouseMove}>
           <div className="lens-photo lens-photo-red" />
           <div className="lens-photo lens-photo-green" id="sparkle-layer" ref={sparkleLayerRef} />
           <div className="lens-ui" id="lens-circle" ref={lensCircleRef}></div>
+        </div>
+      </div>
+      <div className="p-side p-side-copy">
+        <div className="perspective-copy">
+          <div className="tag">04 // THE LENS OF HOPE</div>
+          <h2 className="perspective-title">Where you look changes what you see</h2>
+          <p className="perspective-lead">
+            Same world. Same moment. The difference isn’t the scenery—it’s the lens.
+          </p>
+          <p>
+            Move the circle. Under the surface of what weighs you down, something else is already there: the instinct to heal, the pull toward light, the proof that the human spirit is built for more than survival.
+          </p>
+          <p>
+            Hope doesn’t erase the static. It’s the choice to focus where the light is winning—and to let that focus rewrite the picture.
+          </p>
         </div>
       </div>
     </section>
