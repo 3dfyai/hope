@@ -1,78 +1,38 @@
-.footer-vending {
-    height: 100vh;
-    background: var(--sage);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding-bottom: 50px;
+.footer-hope {
+  min-height: 60vh;
+  background: var(--sage);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1rem;
 }
 
-.vending-machine {
-    width: 300px;
-    height: 450px;
-    background: #fff;
-    border-radius: 20px;
-    position: relative;
-    box-shadow: 30px 30px 60px var(--clay-shadow);
-    border: 8px solid #f0f0f0;
-    display: flex;
-    flex-direction: column;
-    padding: 20px;
+.footer-hope-letters {
+  display: flex;
+  gap: clamp(12px, 3vw, 24px);
+  justify-content: center;
+  align-items: center;
 }
 
-.dispense-btn {
-    margin-top: auto;
-    background: var(--lime);
-    border: none;
-    padding: 20px;
-    border-radius: 15px;
-    font-family: 'Fredoka One';
-    font-size: 1.2rem;
-    cursor: pointer;
-    box-shadow: 0 10px 0 #b3e000;
-    transition: 0.1s;
+.footer-hope-letter {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(5rem, 18vw, 12rem);
+  color: #1a4d1a;
+  display: inline-block;
+  text-shadow:
+    0 0 20px rgba(26, 77, 26, 0.4),
+    0 2px 4px rgba(0, 0, 0, 0.08);
+  user-select: none;
+  animation: footer-hope-float 4s ease-in-out infinite;
 }
 
-.dispense-btn:active {
-    transform: translateY(5px);
-    box-shadow: 0 5px 0 #b3e000;
-}
+.footer-hope-letter:nth-child(1) { animation-delay: 0s; }
+.footer-hope-letter:nth-child(2) { animation-delay: 0.2s; }
+.footer-hope-letter:nth-child(3) { animation-delay: 0.4s; }
+.footer-hope-letter:nth-child(4) { animation-delay: 0.6s; }
 
-#ticket {
-    position: absolute;
-    bottom: -80px;
-    left: 50%;
-    transform: translateX(-50%) translateY(-100px);
-    width: 200px;
-    background: #fff;
-    padding: 20px;
-    border: 2px dashed var(--lime);
-    text-align: center;
-    opacity: 0;
-    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    z-index: -1;
-}
-
-#ticket.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(20px);
-}
-
-.footer-links {
-    margin-top: 100px;
-    display: flex;
-    gap: 40px;
-    font-family: 'Fredoka One';
-    font-size: 1.5rem;
-}
-
-.footer-links a {
-    color: #1a1a1a;
-    text-decoration: none;
-    transition: color 0.3s;
-}
-
-.footer-links a:hover { 
-    color: var(--lime); 
+@keyframes footer-hope-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
 }

@@ -119,7 +119,7 @@ const ProfilePictureGenerator = () => {
         <div className="pfp-generator-title">05 // HOPE</div>
         <h2 className="pfp-generator-heading">Profile Picture Generator</h2>
         <p className="pfp-generator-desc">
-          Upload a photo. We’ll transform you into the same praying pose with the green glow—keeping you recognizable.
+          Support hope. If you have hope, change your profile picture on X and spread the word—so more people can see it and feel it too.
         </p>
 
         <div className="pfp-upload-area">
