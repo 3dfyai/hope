@@ -1,7 +1,7 @@
 import React from 'react'
 import CustomCursor from './components/CustomCursor'
 import Hero from './components/Hero'
-import Breath from './components/Breath'
+import StorySection from './components/StorySection'
 import Timeline from './components/Timeline'
 import Perspective from './components/Perspective'
 import Echo from './components/Echo'
@@ -13,7 +13,7 @@ function App() {
     <>
       <CustomCursor />
       <Hero />
-      <Breath />
+      <StorySection />
       <Timeline />
       <Perspective />
       <Echo />
