@@ -91,6 +91,47 @@ async function fetchImageFromUrl(url: string): Promise<{ base64: string; mimeTyp
   return { base64: buf.toString('base64'), mimeType: mimeType.split(';')[0].trim() }
 }
 
+/** Extract X/Twitter username from profile URL. Returns null if not a supported URL. */
+function extractXUsername(profileUrl: string): string | null {
+  if (!profileUrl || typeof profileUrl !== 'string') return null
+  const trimmed = profileUrl.trim()
+  // x.com/username, twitter.com/username, with or without trailing slash or query
+  const match = trimmed.match(/^(?:https?:\/\/)?(?:www\.)?(?:x\.com|twitter\.com)\/([a-zA-Z0-9_]+)/i)
+  return match ? match[1] : null
+}
+
+/** Fetch X/Twitter profile picture by username. Tries unavatar.io (twitter then x). */
+async function fetchXProfileImage(username: string): Promise<{ base64: string; mimeType: string }> {
+  const encoded = encodeURIComponent(username)
+  const urls = [
+    `https://unavatar.io/twitter/${encoded}`,
+    `https://unavatar.io/x/${encoded}`,
+  ]
+  let lastErr: Error | null = null
+  for (const url of urls) {
+    try {
+      const res = await fetch(url, {
+        redirect: 'follow',
+        headers: {
+          Accept: 'image/webp,image/png,image/jpeg,*/*',
+          'User-Agent': 'Mozilla/5.0 (compatible; Hope-PFP/1.0)',
+        },
+      })
+      if (!res.ok) {
+        lastErr = new Error(`Profile picture not found (${res.status}). Check the X username or try uploading a photo.`)
+        continue
+      }
+      const buf = Buffer.from(await res.arrayBuffer())
+      const mimeType = (res.headers.get('content-type') || 'image/jpeg').split(';')[0].trim()
+      return { base64: buf.toString('base64'), mimeType }
+    } catch (e) {
+      lastErr = e instanceof Error ? e : new Error(String(e))
+      continue
+    }
+  }
+  throw lastErr ?? new Error('Could not load X profile picture. Try uploading a photo instead.')
+}
+
 async function getBaseImageBase64(): Promise<{ base64: string; mimeType: string }> {
   // 1) Explicit BASE_IMAGE_URL (e.g. from .env.local)
   const baseUrl = envStr('BASE_IMAGE_URL')
@@ -179,11 +220,30 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     let mimeType: string
     try {
       const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body
-      imageBase64 = body?.imageBase64
-      mimeType = body?.mimeType || 'image/jpeg'
-      if (!imageBase64 || typeof imageBase64 !== 'string') {
-        res.status(400).json({ error: 'imageBase64 is required' })
-        return
+      const profileUrl = body?.profileUrl
+
+      if (profileUrl && typeof profileUrl === 'string') {
+        const username = extractXUsername(profileUrl)
+        if (!username) {
+          res.status(400).json({ error: 'Invalid X profile URL. Use https://x.com/username or https://twitter.com/username' })
+          return
+        }
+        try {
+          const avatar = await fetchXProfileImage(username)
+          imageBase64 = avatar.base64
+          mimeType = avatar.mimeType
+        } catch (e) {
+          const msg = e instanceof Error ? e.message : 'Failed to fetch X profile picture'
+          res.status(400).json({ error: msg })
+          return
+        }
+      } else {
+        imageBase64 = body?.imageBase64
+        mimeType = body?.mimeType || 'image/jpeg'
+        if (!imageBase64 || typeof imageBase64 !== 'string') {
+          res.status(400).json({ error: 'Provide imageBase64 (upload) or profileUrl (X profile)' })
+          return
+        }
       }
     } catch {
       res.status(400).json({ error: 'Invalid JSON body' })

@@ -39,6 +39,47 @@
   margin-bottom: 1.5rem;
 }
 
+.pfp-x-divider {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  color: rgba(204, 255, 0, 0.7);
+  text-align: center;
+  margin: 1.25rem 0 0.75rem;
+}
+
+.pfp-x-area {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pfp-x-input {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border-radius: 12px;
+  border: 2px solid rgba(204, 255, 0, 0.4);
+  background: rgba(232, 245, 233, 0.1);
+  color: var(--lime);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.pfp-x-input::placeholder {
+  color: rgba(204, 255, 0, 0.5);
+}
+
+.pfp-x-input:hover,
+.pfp-x-input:focus {
+  border-color: var(--lime);
+}
+
+.pfp-x-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .pfp-dropzone {
   border: 2px dashed rgba(204, 255, 0, 0.4);
   border-radius: 16px;

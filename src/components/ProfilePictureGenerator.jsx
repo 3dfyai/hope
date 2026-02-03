@@ -26,6 +26,7 @@ function fileToBase64(file) {
 const ProfilePictureGenerator = () => {
   const [file, setFile] = useState(null)
   const [previewUrl, setPreviewUrl] = useState(null)
+  const [xProfileUrl, setXProfileUrl] = useState('')
   const [loading, setLoading] = useState(false)
   const [resultUrl, setResultUrl] = useState(null)
   const [error, setError] = useState(null)
@@ -53,9 +54,33 @@ const ProfilePictureGenerator = () => {
     if (previewUrl) URL.revokeObjectURL(previewUrl)
     setFile(null)
     setPreviewUrl(null)
+    setXProfileUrl('')
     setResultUrl(null)
     setError(null)
   }, [previewUrl])
+
+  const callGenerateApi = useCallback(async (body) => {
+    const base = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+    const res = await fetch(`${base}/api/generate-pfp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    })
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok) {
+      if (res.status === 429) return { error: 'Quota limit reached. Please try again in 5 minutes.' }
+      if (res.status === 502) return { error: data.error || 'Server error (502). Check the terminal for details.' }
+      if (res.status === 404) return { error: data.error || 'API not found (404). Run with "vercel dev" so the generate-pfp API is available.' }
+      const parts = [data.error || `Request failed (${res.status})`]
+      if (data.detail) parts.push(data.detail)
+      if (data.bucket) parts.push(`Bucket: ${data.bucket}`)
+      if (data.path) parts.push(`Path: ${data.path}`)
+      if (data.supabaseProject) parts.push(`Supabase project: ${data.supabaseProject}`)
+      return { error: parts.join(' — ') }
+    }
+    if (!data.url) return { error: 'No image returned.' }
+    return { url: data.url }
+  }, [])
 
   const handleGenerate = useCallback(async () => {
     if (!file || loading) return
@@ -63,39 +88,31 @@ const ProfilePictureGenerator = () => {
     setError(null)
     try {
       const { base64, mimeType } = await fileToBase64(file)
-      const base = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
-      const res = await fetch(`${base}/api/generate-pfp`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ imageBase64: base64, mimeType }),
-      })
-      const data = await res.json().catch(() => ({}))
-      if (!res.ok) {
-        if (res.status === 429) {
-          setError('Quota limit reached. Please try again in 5 minutes.')
-        } else if (res.status === 502) {
-          setError(data.error || 'Server error (502). Check the terminal running "vercel dev" for the actual error.')
-        } else {
-          const parts = [data.error || `Request failed (${res.status})`]
-          if (data.detail) parts.push(data.detail)
-          if (data.bucket) parts.push(`Bucket: ${data.bucket}`)
-          if (data.path) parts.push(`Path: ${data.path}`)
-          if (data.supabaseProject) parts.push(`Supabase project: ${data.supabaseProject}`)
-          setError(parts.join(' — '))
-        }
-        return
-      }
-      if (!data.url) {
-        setError('No image returned.')
-        return
-      }
-      setResultUrl(data.url)
+      const result = await callGenerateApi({ imageBase64: base64, mimeType })
+      if (result.error) setError(result.error)
+      else setResultUrl(result.url)
     } catch (err) {
       setError(err.message || 'Request failed.')
     } finally {
       setLoading(false)
     }
-  }, [file, loading])
+  }, [file, loading, callGenerateApi])
+
+  const handleGenerateFromX = useCallback(async () => {
+    const trimmed = xProfileUrl.trim()
+    if (!trimmed || loading) return
+    setLoading(true)
+    setError(null)
+    try {
+      const result = await callGenerateApi({ profileUrl: trimmed })
+      if (result.error) setError(result.error)
+      else setResultUrl(result.url)
+    } catch (err) {
+      setError(err.message || 'Request failed.')
+    } finally {
+      setLoading(false)
+    }
+  }, [xProfileUrl, loading, callGenerateApi])
 
   const handleDownload = useCallback(async () => {
     if (!resultUrl) return
@@ -147,6 +164,26 @@ const ProfilePictureGenerator = () => {
                 Clear
               </button>
             )}
+          </div>
+
+          <div className="pfp-x-divider">or</div>
+          <div className="pfp-x-area">
+            <input
+              type="url"
+              className="pfp-x-input"
+              placeholder="Paste your X profile: https://x.com/username"
+              value={xProfileUrl}
+              onChange={(e) => setXProfileUrl(e.target.value)}
+              disabled={loading}
+            />
+            <button
+              type="button"
+              className="pfp-btn pfp-btn-generate"
+              disabled={!xProfileUrl.trim() || loading}
+              onClick={handleGenerateFromX}
+            >
+              Generate from X profile
+            </button>
           </div>
         </div>
 
