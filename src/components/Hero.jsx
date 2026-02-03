@@ -1,8 +1,29 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import './Hero.css'
+
+const CONTRACT_ADDRESS = '2f5Aush1HCc7RFTusUphei8znqSaMzaXSC24gVYvpump'
 
 const Hero = () => {
   const lettersRef = useRef([])
+  const [copied, setCopied] = useState(false)
+
+  const copyContract = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTRACT_ADDRESS)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // fallback for older browsers
+      const input = document.createElement('input')
+      input.value = CONTRACT_ADDRESS
+      document.body.appendChild(input)
+      input.select()
+      document.execCommand('copy')
+      document.body.removeChild(input)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    }
+  }
 
   useEffect(() => {
     const letters = lettersRef.current
@@ -87,7 +108,24 @@ const Hero = () => {
         </div>
       </div>
       
-      <p style={{marginTop: '50px', fontWeight: 'bold'}}>[ SCROLL TO GERMINATE ]</p>
+      <div className="hero-below">
+        <div className="hero-ca-box" onClick={copyContract} role="button" tabIndex={0} onKeyDown={e => e.key === 'Enter' && copyContract()}>
+          <span className="hero-ca-label">CA</span>
+          <span className="hero-ca-value">{CONTRACT_ADDRESS}</span>
+          <span className="hero-ca-feedback">{copied ? 'Copied!' : 'Copy'}</span>
+        </div>
+        <div className="hero-socials">
+          <a href="https://pump.fun" target="_blank" rel="noopener noreferrer" className="hero-social-link hero-social-link-pumpfun" aria-label="Pump.fun">
+            <img src="/pumpfun.png" alt="Pump.fun" />
+          </a>
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer" className="hero-social-link" aria-label="X">
+            <img src="/x.png" alt="X" />
+          </a>
+          <a href="https://dexscreener.com" target="_blank" rel="noopener noreferrer" className="hero-social-link" aria-label="Dexscreener">
+            <img src="/dexscreener.png" alt="Dexscreener" />
+          </a>
+        </div>
+      </div>
     </section>
   )
 }

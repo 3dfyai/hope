@@ -19,7 +19,7 @@ const CustomCursor = () => {
     }
   }, [])
 
-  return <div id="custom-cursor"></div>
+  return <div id="custom-cursor" aria-hidden="true"></div>
 }
 
 export default CustomCursor
