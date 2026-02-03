@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { randomUUID } from 'crypto'
+import { createHash, randomUUID } from 'crypto'
 import * as fs from 'fs'
 import * as os from 'os'
 import * as path from 'path'
@@ -11,6 +11,10 @@ const GENERATED_BUCKET = 'generated-pfp'
 const GENERATED_PREFIX = ''
 // Fallback when built URL returns 400 – use your bucket’s public URL if it works in browser
 const FALLBACK_BASE_IMAGE_URL = 'https://vjyqwawcjlftcxyhcuje.supabase.co/storage/v1/object/public/images/hopewojak.webp'
+
+const MAX_GENERATIONS_PER_USER = 2
+const RATE_LIMIT_WINDOW_HOURS = 24
+const RATE_LIMIT_TABLE = 'pfp_generations'
 
 const PFP_PROMPT = `Generate a new image where the character from the FIRST image is posing exactly like the character in the SECOND image.
 
@@ -61,6 +65,22 @@ function writeGcpKey() {
 function envStr(name: string): string | null {
   const v = process.env[name]
   return v != null && typeof v === 'string' && v.trim() !== '' ? v.trim() : null
+}
+
+function getClientIp(req: VercelRequest): string {
+  const forwarded = req.headers['x-forwarded-for']
+  if (forwarded) {
+    const first = typeof forwarded === 'string' ? forwarded.split(',')[0] : forwarded[0]
+    if (first) return first.trim()
+  }
+  const real = req.headers['x-real-ip']
+  if (real && typeof real === 'string') return real.trim()
+  return (req.socket?.remoteAddress as string) || 'unknown'
+}
+
+function hashUserKey(ip: string): string {
+  const salt = envStr('RATE_LIMIT_SALT') || 'hope-pfp-default'
+  return createHash('sha256').update(ip + salt).digest('hex')
 }
 
 function formatStorageError(error: unknown): string {
@@ -256,6 +276,28 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return
     }
 
+    const clientIp = getClientIp(req)
+    const userKey = hashUserKey(clientIp)
+    const { createClient } = await import('@supabase/supabase-js')
+    const supabase = createClient(supabaseUrl!, supabaseKey!)
+    const windowStart = new Date(Date.now() - RATE_LIMIT_WINDOW_HOURS * 60 * 60 * 1000).toISOString()
+    const { count, error: countError } = await supabase
+      .from(RATE_LIMIT_TABLE)
+      .select('*', { count: 'exact', head: true })
+      .eq('user_key', userKey)
+      .gte('created_at', windowStart)
+    if (countError) {
+      console.error('Rate limit count error:', countError)
+      res.status(500).json({ error: 'Could not check generation limit. Try again.' })
+      return
+    }
+    if ((count ?? 0) >= MAX_GENERATIONS_PER_USER) {
+      res.status(429).json({
+        error: `Limit reached. You can generate up to ${MAX_GENERATIONS_PER_USER} times per ${RATE_LIMIT_WINDOW_HOURS} hours. Try again later.`,
+      })
+      return
+    }
+
     try {
       writeGcpKey()
     } catch (e) {
@@ -319,10 +361,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return
     }
 
-    const { createClient } = await import('@supabase/supabase-js')
     // Debug: log what URL we're using
     console.log('Supabase upload - URL:', supabaseUrl, 'Bucket:', GENERATED_BUCKET)
-    const supabase = createClient(supabaseUrl!, supabaseKey!)
     const fileName = `${randomUUID()}.png`
     const storagePath = `${GENERATED_PREFIX}${fileName}`
     const { error: uploadError } = await supabase.storage
@@ -344,6 +384,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return
     }
     const { data: urlData } = supabase.storage.from(GENERATED_BUCKET).getPublicUrl(storagePath)
+    const { error: insertErr } = await supabase.from(RATE_LIMIT_TABLE).insert({ user_key: userKey })
+    if (insertErr) console.error('Rate limit insert failed (table may not exist):', insertErr)
     res.status(200).json({ url: urlData.publicUrl })
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e)

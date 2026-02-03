@@ -39,6 +39,7 @@ Add these for **Production** (and optionally **Preview** / **Development** if yo
 | `SUPABASE_SERVICE_ROLE_KEY` | Yes | Supabase **service role** key (Project → Settings → API). |
 | `BASE_IMAGE_URL` | Recommended | Public URL of the base style image (e.g. `https://....supabase.co/storage/v1/object/public/images/hopewojak.webp`). Avoids base-image download issues. |
 | `VITE_API_URL` | Optional | Leave empty if frontend and API are on the same domain. Set to your Vercel URL (e.g. `https://hope.vercel.app`) if the app calls the API from another origin. |
+| `RATE_LIMIT_SALT` | Optional | Salt for hashing IPs in rate limit (default: `hope-pfp-default`). Set to a random string for production. |
 
 **Important:**
 
@@ -68,6 +69,19 @@ In **Supabase Dashboard → Storage** for the project used in `SUPABASE_URL`:
    - Create it if it doesn’t exist.  
    - Make it **public** if you want result images to be viewable via public URLs.  
    - The API uploads generated PFPs here.
+
+3. **Table `pfp_generations`** (for 2 generations per user limit)  
+   - In **SQL Editor**, run:
+   ```sql
+   create table if not exists pfp_generations (
+     id uuid primary key default gen_random_uuid(),
+     user_key text not null,
+     created_at timestamptz not null default now()
+   );
+   create index if not exists pfp_generations_user_key_created_at
+     on pfp_generations (user_key, created_at desc);
+   ```
+   - The API identifies users by hashed IP and allows 2 generations per 24 hours per user.
 
 ---
 

@@ -68,7 +68,7 @@ const ProfilePictureGenerator = () => {
     })
     const data = await res.json().catch(() => ({}))
     if (!res.ok) {
-      if (res.status === 429) return { error: 'Quota limit reached. Please try again in 5 minutes.' }
+      if (res.status === 429) return { error: data.error || 'Quota limit reached. Please try again later.' }
       if (res.status === 502) return { error: data.error || 'Server error (502). Check the terminal for details.' }
       if (res.status === 404) return { error: data.error || 'API not found (404). Run with "vercel dev" so the generate-pfp API is available.' }
       const parts = [data.error || `Request failed (${res.status})`]
