@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import './Hero.css'
 
-const CONTRACT_ADDRESS = '2f5Aush1HCc7RFTusUphei8znqSaMzaXSC24gVYvpump'
+const CONTRACT_ADDRESS = 'XXXXXX' // TODO: replace with real CA later
 
 const Hero = () => {
   const lettersRef = useRef([])
