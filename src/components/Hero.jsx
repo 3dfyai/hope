@@ -118,6 +118,9 @@ const Hero = () => {
           <a href="https://dexscreener.com" target="_blank" rel="noopener noreferrer" className="hero-social-link" aria-label="Dexscreener">
             <img src="/dexscreener.png" alt="Dexscreener" />
           </a>
+          <a href="#pfp-generator" className="hero-social-link hero-social-link-pfp" aria-label="PFP Generator">
+            <img src="/Untitled%20design%20(44).png" alt="PFP Generator" />
+          </a>
         </div>
       </div>
     </section>

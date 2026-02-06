@@ -131,7 +131,7 @@ const ProfilePictureGenerator = () => {
   }, [resultUrl])
 
   return (
-    <section className="pfp-generator">
+    <section className="pfp-generator" id="pfp-generator">
       <div className="pfp-generator-inner">
         <div className="pfp-generator-title">05 // HOPE</div>
         <h2 className="pfp-generator-heading">Profile Picture Generator</h2>

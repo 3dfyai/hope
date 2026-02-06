@@ -17,10 +17,13 @@ const Footer = () => {
         <a href="https://x.com" target="_blank" rel="noopener noreferrer" className="footer-social-link" aria-label="X">
           <img src="/x.png" alt="X" />
         </a>
-        <a href="https://dexscreener.com" target="_blank" rel="noopener noreferrer" className="footer-social-link" aria-label="Dexscreener">
-          <img src="/dexscreener.png" alt="Dexscreener" />
-        </a>
-      </div>
+          <a href="https://dexscreener.com" target="_blank" rel="noopener noreferrer" className="footer-social-link" aria-label="Dexscreener">
+            <img src="/dexscreener.png" alt="Dexscreener" />
+          </a>
+          <a href="#pfp-generator" className="footer-social-link footer-social-link-pfp" aria-label="PFP Generator">
+            <img src="/Untitled%20design%20(44).png" alt="PFP Generator" />
+          </a>
+        </div>
     </section>
   )
 }

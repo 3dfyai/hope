@@ -131,6 +131,11 @@
     height: 100%;
 }
 
+.hero-social-link-pfp {
+    width: 52px;
+    height: 52px;
+}
+
 .mylar-letter {
     font-family: 'Fredoka One', cursive;
     font-size: clamp(8rem, 20vw, 15rem);
