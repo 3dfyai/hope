@@ -14,8 +14,8 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    min-width: 100%;
-    min-height: 100%;
+    min-width: 150%;
+    min-height: 150%;
     width: auto;
     height: auto;
     transform: translate(-50%, -50%);
@@ -150,22 +150,3 @@
     transition: transform 0.2s ease-out;
 }
 
-.hand-svg {
-    position: absolute;
-    bottom: -50px;
-    width: 300px;
-    fill: #e0e0e0;
-    filter: drop-shadow(0 -10px 20px rgba(0,0,0,0.05));
-    transition: var(--transition);
-    z-index: 1;
-}
-
-.hand-left { 
-    left: 10%; 
-    transform: rotate(15deg); 
-}
-
-.hand-right { 
-    right: 10%; 
-    transform: rotate(-15deg) scaleX(-1); 
-}

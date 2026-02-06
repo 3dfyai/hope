@@ -12,10 +12,10 @@
 
 .timeline-inner {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 0.8fr 1.2fr;
   gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
-  max-width: 1400px;
+  max-width: 1600px;
   width: 100%;
   margin: 0 auto;
 }
@@ -46,7 +46,9 @@
   font-family: 'Fredoka One', cursive;
   font-size: clamp(2rem, 4vw, 3rem);
   text-transform: uppercase;
-  color: #1a1a1a;
+  color: var(--lime);
+  -webkit-text-stroke: 1px #333C33;
+  text-stroke: 1px #333C33;
   margin-bottom: 1.25rem;
   line-height: 1.15;
 }
@@ -69,12 +71,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  min-width: 0;
 }
 
 .timeline-frame {
   position: relative;
   width: 100%;
-  max-width: 680px;
+  min-width: 0;
+  max-width: 100%;
   aspect-ratio: 16 / 10;
   border-radius: 24px;
   padding: 10px;
@@ -145,4 +150,80 @@
   border-style: solid;
   border-width: 18px 0 18px 32px;
   border-color: transparent transparent transparent #1a1a1a;
+}
+
+.timeline-video-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+  color: #fff;
+}
+
+.timeline-control-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.timeline-control-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.timeline-pause-icon {
+  width: 6px;
+  height: 16px;
+  background: currentColor;
+  border-radius: 1px;
+  box-shadow: 10px 0 0 currentColor;
+}
+
+.timeline-play-icon-small {
+  width: 0;
+  height: 0;
+  margin-left: 4px;
+  border-style: solid;
+  border-width: 8px 0 8px 14px;
+  border-color: transparent transparent transparent currentColor;
+}
+
+.timeline-volume-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.timeline-volume-label {
+  display: flex;
+  cursor: default;
+  color: inherit;
+}
+
+.timeline-volume-label svg {
+  flex-shrink: 0;
+}
+
+.timeline-volume {
+  width: 100%;
+  max-width: 100px;
+  height: 6px;
+  accent-color: var(--lime);
+  cursor: pointer;
 }

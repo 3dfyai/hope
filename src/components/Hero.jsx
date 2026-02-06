@@ -85,13 +85,6 @@ const Hero = () => {
       >
         <source src="/hf_20260127_043207_1094f93a-f94f-42ff-a19c-51d643d663e7.mp4" type="video/mp4" />
       </video>
-      
-      <svg className="hand-svg hand-left" viewBox="0 0 200 200">
-        <path d="M50,150 Q70,100 100,80 T150,150" stroke="#ccc" strokeWidth="20" fill="none" strokeLinecap="round"/>
-      </svg>
-      <svg className="hand-svg hand-right" viewBox="0 0 200 200">
-        <path d="M50,150 Q70,100 100,80 T150,150" stroke="#ccc" strokeWidth="20" fill="none" strokeLinecap="round"/>
-      </svg>
 
       <div className="floating-container">
         <div className="mylar-letter" ref={el => lettersRef.current[0] = el} data-speed="2">
