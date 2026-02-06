@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import './Hero.css'
 
-const CONTRACT_ADDRESS = 'XXXXXX' // TODO: replace with real CA later
+const CONTRACT_ADDRESS = 'CU6SMe6TYx7XJTLCXXssXMQX65STx6fpRXLbN32Zpump'
 
 const Hero = () => {
   const lettersRef = useRef([])
@@ -109,13 +109,13 @@ const Hero = () => {
           <span className="hero-ca-feedback">{copied ? 'Copied!' : 'Copy'}</span>
         </div>
         <div className="hero-socials">
-          <a href="https://pump.fun" target="_blank" rel="noopener noreferrer" className="hero-social-link hero-social-link-pumpfun" aria-label="Pump.fun">
+          <a href="https://pump.fun/CU6SMe6TYx7XJTLCXXssXMQX65STx6fpRXLbN32Zpump" target="_blank" rel="noopener noreferrer" className="hero-social-link hero-social-link-pumpfun" aria-label="Pump.fun">
             <img src="/pumpfun.png" alt="Pump.fun" />
           </a>
-          <a href="https://x.com" target="_blank" rel="noopener noreferrer" className="hero-social-link" aria-label="X">
+          <a href="https://x.com/have_hope__" target="_blank" rel="noopener noreferrer" className="hero-social-link" aria-label="X">
             <img src="/x.png" alt="X" />
           </a>
-          <a href="https://dexscreener.com" target="_blank" rel="noopener noreferrer" className="hero-social-link" aria-label="Dexscreener">
+          <a href="https://dexscreener.com/solana/CU6SMe6TYx7XJTLCXXssXMQX65STx6fpRXLbN32Zpump" target="_blank" rel="noopener noreferrer" className="hero-social-link" aria-label="Dexscreener">
             <img src="/dexscreener.png" alt="Dexscreener" />
           </a>
           <a href="#pfp-generator" className="hero-social-link hero-social-link-pfp" aria-label="PFP Generator">

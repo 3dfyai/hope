@@ -11,13 +11,13 @@ const Footer = () => {
         <span className="footer-hope-letter">E</span>
       </div>
       <div className="footer-socials">
-        <a href="https://pump.fun" target="_blank" rel="noopener noreferrer" className="footer-social-link footer-social-link-pumpfun" aria-label="Pump.fun">
+        <a href="https://pump.fun/CU6SMe6TYx7XJTLCXXssXMQX65STx6fpRXLbN32Zpump" target="_blank" rel="noopener noreferrer" className="footer-social-link footer-social-link-pumpfun" aria-label="Pump.fun">
           <img src="/pumpfun.png" alt="Pump.fun" />
         </a>
-        <a href="https://x.com" target="_blank" rel="noopener noreferrer" className="footer-social-link" aria-label="X">
+        <a href="https://x.com/have_hope__" target="_blank" rel="noopener noreferrer" className="footer-social-link" aria-label="X">
           <img src="/x.png" alt="X" />
         </a>
-          <a href="https://dexscreener.com" target="_blank" rel="noopener noreferrer" className="footer-social-link" aria-label="Dexscreener">
+          <a href="https://dexscreener.com/solana/CU6SMe6TYx7XJTLCXXssXMQX65STx6fpRXLbN32Zpump" target="_blank" rel="noopener noreferrer" className="footer-social-link" aria-label="Dexscreener">
             <img src="/dexscreener.png" alt="Dexscreener" />
           </a>
           <a href="#pfp-generator" className="footer-social-link footer-social-link-pfp" aria-label="PFP Generator">

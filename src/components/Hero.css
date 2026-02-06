@@ -69,16 +69,9 @@
 }
 
 .hero-ca-value {
-    max-width: 220px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-@media (min-width: 500px) {
-    .hero-ca-value {
-        max-width: 280px;
-    }
+    word-break: break-all;
+    white-space: normal;
+    max-width: min(100%, 520px);
 }
 
 .hero-ca-feedback {
